@@ -1,0 +1,149 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Available Rooms</h1>
+    <p>Browse, explore details, and book your perfect room</p>
+  </div>
+
+  <div class="filters">
+    <div class="search-input-wrap">
+      <app-icon name="search" [size]="18"></app-icon>
+      <input class="form-control" [(ngModel)]="search" (input)="applyFilter()" placeholder="Search rooms, types, hotels…" style="min-width:280px" />
+    </div>
+    <label class="toggle-label">
+      <input type="checkbox" [(ngModel)]="filterAvailable" (change)="applyFilter()" />
+      <span>Available only</span>
+    </label>
+    <span class="results-count" *ngIf="!loading">{{ filtered.length }} rooms</span>
+  </div>
+
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="grid-3" *ngIf="!loading && filtered.length">
+    <div class="room-card card card-hover" *ngFor="let r of filtered; let i = index" (click)="openRoom(r, i)">
+      <div class="room-img">
+        <img [src]="getImage(i)" [alt]="'Room ' + r.roomNumber" loading="lazy" />
+        <div class="room-overlay">
+          <span class="badge" [ngClass]="r.available ? 'badge-success' : 'badge-danger'">
+            {{ r.available ? 'Available' : 'Occupied' }}
+          </span>
+        </div>
+        <div class="room-type-tag">{{ r.roomType?.typeName || 'Standard' }}</div>
+      </div>
+      <div class="room-body">
+        <h3>Room {{ r.roomNumber }}</h3>
+        <div class="room-details">
+          <span><app-icon name="users" [size]="13"></app-icon> {{ r.capacity }} guests</span>
+          <span><app-icon name="hotel" [size]="13"></app-icon> {{ r.property?.name || 'N/A' }}</span>
+        </div>
+        <div class="room-rating-row" *ngIf="getAvg(r.roomId!) > 0">
+          <span *ngFor="let s of [1,2,3,4,5]" class="star-sm" [class.filled]="s <= getAvg(r.roomId!)">★</span>
+          <span class="rating-val">{{ getAvg(r.roomId!).toFixed(1) }}</span>
+          <span class="rating-cnt">({{ getCount(r.roomId!) }})</span>
+        </div>
+        <div class="room-footer">
+          <div class="price">{{ formatINR(r.price) }}<small>/night</small></div>
+          <span class="view-details-hint">Tap for details</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && !filtered.length">
+    <app-icon name="bed" [size]="48"></app-icon>
+    <p>Signup to view all Rooms</p>
+  </div>
+</div>
+
+<!-- Room Detail Modal -->
+<div class="modal-overlay" *ngIf="selectedRoom" (click)="$event.target === $event.currentTarget && (selectedRoom=null)">
+  <div class="modal room-detail-modal">
+    <div class="modal-header">
+      <h2>Room {{ selectedRoom.roomNumber }}</h2>
+      <button class="modal-close" (click)="selectedRoom=null"><app-icon name="close" [size]="16"></app-icon></button>
+    </div>
+
+    <div class="rd-img">
+      <img [src]="getImage(rooms.indexOf(selectedRoom))" [alt]="'Room ' + selectedRoom.roomNumber" />
+      <div class="rd-img-overlay">
+        <span class="badge" [ngClass]="selectedRoom.available ? 'badge-success' : 'badge-danger'">
+          {{ selectedRoom.available ? 'Available' : 'Occupied' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="rd-body">
+      <div class="rd-info-grid">
+        <div class="rd-info-item">
+          <app-icon name="tag" [size]="16"></app-icon>
+          <div><span>Room Type</span><strong>{{ selectedRoom.roomType?.typeName || 'Standard' }}</strong></div>
+        </div>
+        <div class="rd-info-item">
+          <app-icon name="hotel" [size]="16"></app-icon>
+          <div><span>Property</span><strong>{{ selectedRoom.property?.name || 'N/A' }}</strong></div>
+        </div>
+        <div class="rd-info-item">
+          <app-icon name="users" [size]="16"></app-icon>
+          <div><span>Capacity</span><strong>{{ selectedRoom.capacity }} guests</strong></div>
+        </div>
+        <div class="rd-info-item">
+          <app-icon name="creditCard" [size]="16"></app-icon>
+          <div><span>Price / Night</span><strong>{{ formatINR(selectedRoom.price) }}</strong></div>
+        </div>
+      </div>
+
+      <!-- Avg Rating -->
+      <div class="rd-avg-rating" *ngIf="getAvg(selectedRoom.roomId!) > 0">
+        <div class="avg-stars">
+          <span *ngFor="let s of [1,2,3,4,5]" class="star-lg" [class.filled]="s <= getAvg(selectedRoom.roomId!)">★</span>
+        </div>
+        <span class="avg-val">{{ getAvg(selectedRoom.roomId!).toFixed(1) }}</span>
+        <span class="avg-cnt">{{ getCount(selectedRoom.roomId!) }} reviews</span>
+      </div>
+
+      <!-- Book button -->
+      <div class="rd-book-row" *ngIf="selectedRoom.available">
+        <a *ngIf="auth.isLoggedIn && !auth.isAdmin"
+           routerLink="/user/book-room" [queryParams]="{roomId: selectedRoom.roomId}"
+           class="btn btn-primary" style="flex:1;justify-content:center" (click)="selectedRoom=null">
+          <app-icon name="calendar" [size]="16"></app-icon> Book Now — {{ formatINR(selectedRoom.price) }}/night
+        </a>
+        <a *ngIf="!auth.isLoggedIn" routerLink="/auth/login" class="btn btn-outline" style="flex:1;justify-content:center" (click)="selectedRoom=null">
+          Login to Book
+        </a>
+      </div>
+
+      <!-- Reviews -->
+      <div class="rd-reviews" *ngIf="roomRatings.length">
+        <h4>Guest Reviews</h4>
+        <div class="review-item" *ngFor="let rv of roomRatings">
+          <div class="review-header">
+            <div class="review-avatar">{{ rv.userName[0].toUpperCase() }}</div>
+            <div>
+              <p class="review-name">{{ rv.userName }}</p>
+              <div class="review-stars">
+                <span *ngFor="let s of [1,2,3,4,5]" class="star-sm" [class.filled]="s <= rv.stars">★</span>
+                <span class="review-date">{{ rv.date }}</span>
+              </div>
+            </div>
+          </div>
+          <p class="review-comment" *ngIf="rv.comment">{{ rv.comment }}</p>
+        </div>
+      </div>
+
+      <!-- Add Rating -->
+      <div class="rd-add-rating" *ngIf="auth.isLoggedIn && !auth.isAdmin && !ratingSubmitted">
+        <h4>Rate This Room</h4>
+        <div class="star-picker">
+          <button *ngFor="let s of [1,2,3,4,5]" class="star-btn" [class.active]="s <= newRating.stars" (click)="setRating(s)">★</button>
+        </div>
+        <textarea class="form-control" [(ngModel)]="newRating.comment" rows="2" placeholder="Share your experience…" style="margin-top:10px;resize:vertical"></textarea>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px" (click)="submitRating()" [disabled]="!newRating.stars">
+          <app-icon name="star" [size]="14"></app-icon> Submit Rating
+        </button>
+      </div>
+      <div class="rd-add-rating submitted" *ngIf="ratingSubmitted && auth.isLoggedIn">
+        <app-icon name="check" [size]="18"></app-icon> You've rated this room
+      </div>
+    </div>
+  </div>
+</div>

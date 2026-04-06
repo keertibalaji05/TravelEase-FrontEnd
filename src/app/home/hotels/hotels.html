@@ -1,0 +1,43 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Our Hotels</h1>
+    <p>Discover premium properties across top destinations</p>
+  </div>
+
+  <div class="search-bar">
+    <div class="search-input-wrap">
+      <app-icon name="search" [size]="18"></app-icon>
+      <input class="form-control" [(ngModel)]="search" (input)="onSearch()" placeholder="Search by name or location…" />
+    </div>
+  </div>
+
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="grid-3" *ngIf="!loading && filtered.length">
+    <div class="hotel-card card card-hover" *ngFor="let p of filtered; let i = index">
+      <div class="hotel-img">
+        <img [src]="images[i % images.length]" [alt]="p.name" loading="lazy" />
+        <div class="hotel-overlay">
+          <span class="badge badge-success">Available</span>
+        </div>
+      </div>
+      <div class="hotel-body">
+        <h3>{{ p.name }}</h3>
+        <p class="location"><app-icon name="location" [size]="13"></app-icon> {{ p.location }}</p>
+        <div class="hotel-meta">
+          <div class="rating"><app-icon name="star" [size]="13"></app-icon> 4.{{ 5 + (i % 5) }} ({{ 120 + i * 37 }} reviews)</div>
+        </div>
+        <div class="hotel-footer">
+          <a routerLink="/rooms" class="btn btn-primary btn-sm">
+            <app-icon name="bed" [size]="14"></app-icon> View Rooms
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && !filtered.length">
+    <app-icon name="hotel" [size]="48"></app-icon>
+    <p>Signup to view Hotels.</p>
+  </div>
+</div>

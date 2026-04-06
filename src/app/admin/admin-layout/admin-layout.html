@@ -1,0 +1,36 @@
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><app-icon name="plane" [size]="16"></app-icon></div>
+      <span>Admin Panel</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a *ngFor="let item of navItems"
+         [routerLink]="item.path"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="item.path === '/admin' ? {exact:true} : {exact:false}"
+         class="nav-item">
+        <app-icon [name]="item.icon" [size]="17"></app-icon>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a routerLink="/user/profile" class="admin-user">
+        <div class="admin-avatar">{{ auth.currentUser?.name?.[0]?.toUpperCase() || 'A' }}</div>
+        <div class="admin-user-info">
+          <p>{{ auth.currentUser?.name || auth.currentUser?.email }}</p>
+          <span>Administrator</span>
+        </div>
+      </a>
+      <button class="logout-btn" (click)="logout()" title="Logout">
+        <app-icon name="logout" [size]="16"></app-icon>
+      </button>
+    </div>
+  </aside>
+
+  <main class="admin-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

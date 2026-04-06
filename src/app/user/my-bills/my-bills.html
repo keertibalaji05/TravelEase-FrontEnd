@@ -1,0 +1,91 @@
+<div class="page-wrap">
+  <div class="page-header"><h1>My Bills</h1><p>Your billing history</p></div>
+
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div *ngIf="!loading">
+    <div class="grid-3" style="margin-bottom:2rem" *ngIf="bills.length">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(16,185,129,0.12);color:var(--success)">
+          <app-icon name="check" [size]="22"></app-icon>
+        </div>
+        <div><h3>{{ formatINR(totalPaid) }}</h3><p>Total Paid</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(245,158,11,0.12);color:var(--accent)">
+          <app-icon name="calendar" [size]="22"></app-icon>
+        </div>
+        <div><h3>{{ formatINR(totalPending) }}</h3><p>Pending</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(99,102,241,0.12);color:var(--primary)">
+          <app-icon name="creditCard" [size]="22"></app-icon>
+        </div>
+        <div><h3>{{ bills.length }}</h3><p>Total Bills</p></div>
+      </div>
+    </div>
+
+    <div class="grid-2" *ngIf="bills.length">
+      <div class="bill-card card card-hover" *ngFor="let b of bills" (click)="selectedBill = b">
+        <div class="bill-header">
+          <div>
+            <h3>Bill #{{ b.billId }}</h3>
+            <p>Reservation #{{ b.reservationId }}</p>
+          </div>
+          <span class="badge"
+            [ngClass]="b.status==='PAID'?'badge-success':b.status==='PENDING'?'badge-warning':'badge-danger'">
+            {{ b.status }}
+          </span>
+        </div>
+        <div class="divider"></div>
+        <div class="bill-row"><span>Amount</span><strong class="bill-amount">{{ formatINR(b.amount) }}</strong></div>
+        <div class="bill-row"><span>Date</span><strong>{{ b.billDate }}</strong></div>
+        <div style="margin-top:12px" *ngIf="b.status === 'PENDING'">
+          <a routerLink="/user/payment"
+             [queryParams]="{reservationId: b.reservationId, amount: b.amount, userId: b.userId}"
+             class="btn btn-accent btn-sm"
+             (click)="$event.stopPropagation()">
+            <app-icon name="creditCard" [size]="14"></app-icon> Pay Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!bills.length">
+      <app-icon name="creditCard" [size]="48"></app-icon>
+      <p>No bills yet. Bills appear after booking.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Bill Detail Modal -->
+<div class="modal-overlay" *ngIf="selectedBill" (click)="$event.target === $event.currentTarget && (selectedBill = null)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Bill Receipt</h2>
+      <button class="modal-close" (click)="selectedBill = null">
+        <app-icon name="close" [size]="16"></app-icon>
+      </button>
+    </div>
+    <div class="receipt">
+      <div class="receipt-logo">
+        <app-icon name="plane" [size]="16"></app-icon> TravelEase
+      </div>
+      <div class="receipt-row"><span>Bill ID</span><strong>#{{ selectedBill.billId }}</strong></div>
+      <div class="receipt-row"><span>Reservation</span><strong>#{{ selectedBill.reservationId }}</strong></div>
+      <div class="receipt-row"><span>Date</span><strong>{{ selectedBill.billDate }}</strong></div>
+      <div class="divider"></div>
+      <div class="receipt-row total">
+        <span>Total Amount</span>
+        <strong>{{ formatINR(selectedBill.amount) }}</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Status</span>
+        <span class="badge"
+          [ngClass]="selectedBill.status==='PAID'?'badge-success':selectedBill.status==='PENDING'?'badge-warning':'badge-danger'">
+          {{ selectedBill.status }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

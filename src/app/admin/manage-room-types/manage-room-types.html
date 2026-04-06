@@ -1,0 +1,34 @@
+<div class="page-wrap">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:center">
+    <div><h1>🏷️ Room Types</h1><p>Manage room categories</p></div>
+    <button class="btn btn-primary" (click)="form={typeName:'',capacity:1};showModal=true">+ Add Room Type</button>
+  </div>
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="table-wrap" *ngIf="!loading">
+    <table>
+      <thead><tr><th>#</th><th>Type Name</th><th>Capacity</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let rt of roomTypes">
+          <td>{{ rt.typeId }}</td><td><strong>{{ rt.typeName }}</strong></td><td>{{ rt.capacity }}</td>
+        </tr>
+        <tr *ngIf="!roomTypes.length"><td colspan="3" style="text-align:center;color:var(--text2);padding:40px">No room types found</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showModal" (click)="$event.target === $event.currentTarget && (showModal=false)">
+  <div class="modal">
+    <div class="modal-header"><h2>Add Room Type</h2><button class="modal-close" (click)="showModal=false">✕</button></div>
+    <form (ngSubmit)="save()" #f="ngForm">
+      <div class="form-group"><label>Type Name</label>
+        <input class="form-control" [(ngModel)]="form.typeName" name="typeName" placeholder="e.g. Deluxe Suite" required /></div>
+      <div class="form-group"><label>Capacity</label>
+        <input class="form-control" type="number" [(ngModel)]="form.capacity" name="capacity" min="1" required /></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+        <button type="button" class="btn btn-outline" (click)="showModal=false">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="save()" [disabled]="saving || !form.typeName.trim() || !form.capacity">{{ saving ? 'Saving…' : 'Add' }}</button>
+      </div>
+    </form>
+  </div>
+</div>

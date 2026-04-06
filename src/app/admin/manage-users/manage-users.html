@@ -1,0 +1,55 @@
+<div class="admin-page-header">
+  <div>
+    <h1>Users</h1>
+    <p>{{ users.length }} registered users</p>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <div class="search-input-wrap">
+      <app-icon name="search" [size]="16"></app-icon>
+      <input class="form-control" [(ngModel)]="search" placeholder="Search users…" style="width:220px" />
+    </div>
+    <button class="btn btn-outline btn-sm" (click)="load()">
+      <app-icon name="arrowRight" [size]="14"></app-icon> Refresh
+    </button>
+  </div>
+</div>
+
+<div class="page-wrap" style="padding-top:1.5rem">
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="alert alert-error" *ngIf="error && !loading">
+    <app-icon name="shield" [size]="16"></app-icon> {{ error }}
+    <button class="btn btn-sm btn-primary" style="margin-left:auto" (click)="load()">Retry</button>
+  </div>
+
+  <div class="users-grid" *ngIf="!loading && !error">
+    <div class="user-card card card-hover" *ngFor="let u of filtered">
+      <div class="user-avatar-wrap">
+        <div class="user-avatar">{{ getInitials(u) }}</div>
+        <span class="user-status-dot" [class.admin]="u.role === 'ROLE_ADMIN'" [title]="u.enabled ? 'Active' : 'Disabled'"></span>
+      </div>
+      <div class="user-info">
+        <h3>{{ u.name || 'Unknown' }}</h3>
+        <p class="user-email">
+          <app-icon name="mail" [size]="13"></app-icon>
+          {{ u.email || '—' }}
+        </p>
+        <p class="user-phone" *ngIf="u.phone">
+          <app-icon name="phone" [size]="13"></app-icon>
+          {{ u.phone }}
+        </p>
+      </div>
+      <div class="user-footer">
+        <span class="badge" [ngClass]="u.role === 'ROLE_ADMIN' ? 'badge-warning' : 'badge-info'">
+          {{ getRoleLabel(u.role) }}
+        </span>
+        <span class="user-id">ID #{{ u.userId }}</span>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!filtered.length && !loading">
+      <app-icon name="users" [size]="48"></app-icon>
+      <p>{{ search ? 'No users match your search.' : 'No users found.' }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<nav class="navbar" [class.scrolled]="scrolled">
+  <a routerLink="/" class="brand" (click)="closeMenu()">
+    <div class="brand-icon">
+      <app-icon name="plane" [size]="18"></app-icon>
+    </div>
+    <span class="brand-name">Travel<span class="accent">Ease</span></span>
+  </a>
+
+  <div class="nav-links" [class.open]="menuOpen">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">
+      <app-icon name="home" [size]="16"></app-icon> Home
+    </a>
+    <a routerLink="/hotels" routerLinkActive="active" (click)="closeMenu()">
+      <app-icon name="hotel" [size]="16"></app-icon> Hotels
+    </a>
+    <a routerLink="/rooms" routerLinkActive="active" (click)="closeMenu()">
+      <app-icon name="bed" [size]="16"></app-icon> Rooms
+    </a>
+    <ng-container *ngIf="auth.isLoggedIn && !auth.isAdmin">
+      <a routerLink="/user/my-bookings" routerLinkActive="active" (click)="closeMenu()">
+        <app-icon name="calendar" [size]="16"></app-icon> Bookings
+      </a>
+      <a routerLink="/user/my-bills" routerLinkActive="active" (click)="closeMenu()">
+        <app-icon name="creditCard" [size]="16"></app-icon> Billing
+      </a>
+      <a routerLink="/user/service-requests" routerLinkActive="active" (click)="closeMenu()">
+        <app-icon name="bell" [size]="16"></app-icon> Services
+      </a>
+    </ng-container>
+    <ng-container *ngIf="auth.isAdmin">
+      <a routerLink="/admin" routerLinkActive="active" (click)="closeMenu()">
+        <app-icon name="chart" [size]="16"></app-icon> Dashboard
+      </a>
+    </ng-container>
+  </div>
+
+  <div class="nav-actions">
+    <ng-container *ngIf="auth.isLoggedIn; else guestActions">
+      <a routerLink="/user/profile" class="user-chip" (click)="closeMenu()">
+        <div class="avatar">{{ auth.currentUser?.name?.[0]?.toUpperCase() || 'U' }}</div>
+        <span class="uname">{{ (auth.currentUser?.name || '').split(' ')[0] || auth.currentUser?.email }}</span>
+        <span class="role-badge" *ngIf="auth.isAdmin">Admin</span>
+      </a>
+      <button class="icon-btn" (click)="logout()" title="Logout">
+        <app-icon name="logout" [size]="18"></app-icon>
+      </button>
+    </ng-container>
+    <ng-template #guestActions>
+      <a routerLink="/auth/login"  class="btn-nav-outline">Sign In</a>
+      <a routerLink="/auth/signup" class="btn-nav-primary">Get Started</a>
+    </ng-template>
+  </div>
+
+  <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>

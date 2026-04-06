@@ -1,0 +1,23 @@
+.booking-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+.booking-form { padding: 24px; }
+.booking-summary { padding: 0; overflow: hidden;
+  .summary-room-img { height: 180px; overflow: hidden;
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+}
+.summary-room-info { margin-bottom: 16px;
+  h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  p { display: flex; align-items: center; gap: 6px; color: var(--text2); font-size: 0.83rem; margin-bottom: 4px; }
+}
+.summary-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 0.875rem; color: var(--text2);
+  strong { color: var(--text); font-weight: 600; }
+  &.total { font-size: 1rem; font-weight: 700; color: var(--text); }
+  .price-total { font-size: 1.3rem; color: var(--accent); font-weight: 800; }
+}
+.no-room-selected { padding: 0; overflow: hidden; text-align: center;
+  img { width: 100%; height: 180px; object-fit: cover; opacity: 0.6; }
+  p { padding: 20px; color: var(--text2); font-size: 0.9rem; }
+}
+.spinner-sm { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) { .booking-layout { grid-template-columns: 1fr; } }

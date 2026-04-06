@@ -1,0 +1,1817 @@
+Node.js version v25.2.1 detected.
+Odd numbered Node.js versions will not enter LTS status and should not be used for production. For more information, please see https://nodejs.org/en/about/previous-releases/.
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mchunk-FCNQ2WBK.js[39m  [2m | [22m[2m-[22m            [2m | [22m [36m47.11 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m [36m10.05 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m  [36m7.77 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m [1m64.94 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mchunk-TES5DO6R.js[39m  [2m | [22m[2madmin-module[22m [2m | [22m[36m149.12 kB[39m[2m | [22m
+[32mchunk-5UHR7UDT.js[39m  [2m | [22m[2muser-module[22m  [2m | [22m[36m113.41 kB[39m[2m | [22m
+[32mchunk-GUGHVTMU.js[39m  [2m | [22m[2mhome-module[22m  [2m | [22m [36m62.88 kB[39m[2m | [22m
+[32mchunk-VLMTYY2N.js[39m  [2m | [22m[2mauth-module[22m  [2m | [22m [36m32.36 kB[39m[2m | [22m
+[32mchunk-RL6ISG22.js[39m  [2m | [22m[2m-[22m            [2m | [22m  [36m5.38 kB[39m[2m | [22m
+[32mchunk-YWD5PJMO.js[39m  [2m | [22m[2m-[22m            [2m | [22m  [36m1.78 kB[39m[2m | [22m
+
+Application bundle generation complete. [3.149 seconds] - 2026-04-03T04:34:58.317Z
+
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8107: NG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be safely removed. Find more at https://v21.angular.dev/extended-diagnostics/NG8107[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:209:
+[37m      11 │ ....72rem;font-weight:700">{{ [32mu.username?.[0][37m?.toUpperCase() }}</div>
+         ╵                               [32m~~~~~~~~~~~~~~~[0m
+
+  Warning occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [1.977 seconds] - 2026-04-03T04:50:09.288Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:16:55:
+[37m      16 │ ...avatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:18:53:
+[37m      18 │           <p class="admin-name">{{ auth.currentUser?.[32musername[37m }}</p>
+         ╵                                                      [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:211:
+[37m      11 │ ....72rem;font-weight:700">{{ u.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:12:25:
+[37m      12 │             <strong>{{ u.[32musername[37m }}</strong>
+         ╵                          [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ username: string; password: string; }' is not assignable to parameter of type 'LoginRequest'.
+  Property 'email' is missing in type '{ username: string; password: string; }' but required in type 'LoginRequest'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/login/login.ts:16:20:
+[37m      16 │     this.auth.login([32mthis.form[37m).subscribe({
+         ╵                     [32m~~~~~~~~~[0m
+
+  'email' is declared here.
+
+    src/app/core/models.ts:9:33:
+[37m      9 │ export interface LoginRequest  { [32memail[37m: string; password: string; }
+        ╵                                  [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ username: string; email: string; password: string; role: string; }' is not assignable to parameter of type 'RegisterRequest'.
+  Type '{ username: string; email: string; password: string; role: string; }' is missing the following properties from type 'RegisterRequest': name, phone[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/signup/signup.ts:17:23:
+[37m      17 │     this.auth.register([32mpayload[37m).subscribe({
+         ╵                        [32m~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2551: Property 'roles' does not exist on type 'User'. Did you mean 'role'?[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/core/services/auth.ts:25:38:
+[37m      25 │ ...rn u?.role === 'ADMIN' || (u?.[32mroles[37m ?? []).includes('ROLE_ADMIN');
+         ╵                                  [32m~~~~~[0m
+
+  'role' is declared here.
+
+    src/app/core/models.ts:6:2:
+[37m      6 │   [32mrole[37m?: string;
+        ╵   [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'user' does not exist on type 'LoginResponse'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/core/services/auth.ts:32:31:
+[37m      32 │         const user: User = res.[32muser[37m ?? {
+         ╵                                [32m~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'LoginResponse'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/core/services/auth.ts:33:32:
+[37m      33 │           id: res.userId ?? res.[32mid[37m,
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'LoginRequest'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/core/services/auth.ts:34:24:
+[37m      34 │           username: req.[32musername[37m,
+         ╵                         [32m~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:24:50:
+[37m      24 │ ...vatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</span>
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:25:49:
+[37m      25 │         <span class="uname">{{ auth.currentUser?.[32musername[37m }}</span>
+         ╵                                                  [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.272 seconds] - 2026-04-03T04:50:18.193Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:16:55:
+[37m      16 │ ...avatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:18:53:
+[37m      18 │           <p class="admin-name">{{ auth.currentUser?.[32musername[37m }}</p>
+         ╵                                                      [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:211:
+[37m      11 │ ....72rem;font-weight:700">{{ u.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:12:25:
+[37m      12 │             <strong>{{ u.[32musername[37m }}</strong>
+         ╵                          [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ username: string; password: string; }' is not assignable to parameter of type 'LoginRequest'.
+  Property 'email' is missing in type '{ username: string; password: string; }' but required in type 'LoginRequest'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/login/login.ts:16:20:
+[37m      16 │     this.auth.login([32mthis.form[37m).subscribe({
+         ╵                     [32m~~~~~~~~~[0m
+
+  'email' is declared here.
+
+    src/app/core/models.ts:9:33:
+[37m      9 │ export interface LoginRequest  { [32memail[37m: string; password: string; }
+        ╵                                  [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ username: string; email: string; password: string; role: string; }' is not assignable to parameter of type 'RegisterRequest'.
+  Type '{ username: string; email: string; password: string; role: string; }' is missing the following properties from type 'RegisterRequest': name, phone[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/signup/signup.ts:17:23:
+[37m      17 │     this.auth.register([32mpayload[37m).subscribe({
+         ╵                        [32m~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:24:50:
+[37m      24 │ ...vatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</span>
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:25:49:
+[37m      25 │         <span class="uname">{{ auth.currentUser?.[32musername[37m }}</span>
+         ╵                                                  [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.459 seconds] - 2026-04-03T04:50:27.639Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:16:55:
+[37m      16 │ ...avatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:18:53:
+[37m      18 │           <p class="admin-name">{{ auth.currentUser?.[32musername[37m }}</p>
+         ╵                                                      [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:211:
+[37m      11 │ ....72rem;font-weight:700">{{ u.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:12:25:
+[37m      12 │             <strong>{{ u.[32musername[37m }}</strong>
+         ╵                          [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type '{ email: string; password: string; }'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/login/login.html:15:54:
+[37m      15 │ ...-control" [(ngModel)]="form.[32musername[37m" name="username" placehold...
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component LoginComponent.
+
+    src/app/auth/login/login.ts:6:49:
+[37m      6 │ ...app-login', templateUrl: [32m'./login.html'[37m, styleUrls: ['./login.sc...
+        ╵                             [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type '{ email: string; password: string; }'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/login/login.html:15:54:
+[37m      15 │ ...-control" [(ngModel)]="form.[32musername[37m" name="username" placehold...
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component LoginComponent.
+
+    src/app/auth/login/login.ts:6:49:
+[37m      6 │ ...app-login', templateUrl: [32m'./login.html'[37m, styleUrls: ['./login.sc...
+        ╵                             [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ username: string; email: string; password: string; role: string; }' is not assignable to parameter of type 'RegisterRequest'.
+  Type '{ username: string; email: string; password: string; role: string; }' is missing the following properties from type 'RegisterRequest': name, phone[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/signup/signup.ts:17:23:
+[37m      17 │     this.auth.register([32mpayload[37m).subscribe({
+         ╵                        [32m~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:24:50:
+[37m      24 │ ...vatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</span>
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:25:49:
+[37m      25 │         <span class="uname">{{ auth.currentUser?.[32musername[37m }}</span>
+         ╵                                                  [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.524 seconds] - 2026-04-03T04:51:33.583Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:16:55:
+[37m      16 │ ...avatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:18:53:
+[37m      18 │           <p class="admin-name">{{ auth.currentUser?.[32musername[37m }}</p>
+         ╵                                                      [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:211:
+[37m      11 │ ....72rem;font-weight:700">{{ u.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:12:25:
+[37m      12 │             <strong>{{ u.[32musername[37m }}</strong>
+         ╵                          [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ username: string; email: string; password: string; role: string; }' is not assignable to parameter of type 'RegisterRequest'.
+  Type '{ username: string; email: string; password: string; role: string; }' is missing the following properties from type 'RegisterRequest': name, phone[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/signup/signup.ts:17:23:
+[37m      17 │     this.auth.register([32mpayload[37m).subscribe({
+         ╵                        [32m~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:24:50:
+[37m      24 │ ...vatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</span>
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:25:49:
+[37m      25 │         <span class="uname">{{ auth.currentUser?.[32musername[37m }}</span>
+         ╵                                                  [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.304 seconds] - 2026-04-03T04:51:40.501Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:16:55:
+[37m      16 │ ...avatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:18:53:
+[37m      18 │           <p class="admin-name">{{ auth.currentUser?.[32musername[37m }}</p>
+         ╵                                                      [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:211:
+[37m      11 │ ....72rem;font-weight:700">{{ u.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:12:25:
+[37m      12 │             <strong>{{ u.[32musername[37m }}</strong>
+         ╵                          [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type '{ name: string; email: string; password: string; confirmPassword: string; phone: string; role: string; }'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/signup/signup.html:15:54:
+[37m      15 │ ...-control" [(ngModel)]="form.[32musername[37m" name="username" placehold...
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component SignupComponent.
+
+    src/app/auth/signup/signup.ts:6:50:
+[37m      6 │ ...pp-signup', templateUrl: [32m'./signup.html'[37m, styleUrls: ['./signup....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type '{ name: string; email: string; password: string; confirmPassword: string; phone: string; role: string; }'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/auth/signup/signup.html:15:54:
+[37m      15 │ ...-control" [(ngModel)]="form.[32musername[37m" name="username" placehold...
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component SignupComponent.
+
+    src/app/auth/signup/signup.ts:6:50:
+[37m      6 │ ...pp-signup', templateUrl: [32m'./signup.html'[37m, styleUrls: ['./signup....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:24:50:
+[37m      24 │ ...vatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</span>
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:25:49:
+[37m      25 │         <span class="uname">{{ auth.currentUser?.[32musername[37m }}</span>
+         ╵                                                  [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.581 seconds] - 2026-04-03T04:51:50.035Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:16:55:
+[37m      16 │ ...avatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:18:53:
+[37m      18 │           <p class="admin-name">{{ auth.currentUser?.[32musername[37m }}</p>
+         ╵                                                      [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:211:
+[37m      11 │ ....72rem;font-weight:700">{{ u.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:12:25:
+[37m      12 │             <strong>{{ u.[32musername[37m }}</strong>
+         ╵                          [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:24:50:
+[37m      24 │ ...vatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</span>
+         ╵                                [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/shared/navbar/navbar.html:25:49:
+[37m      25 │         <span class="uname">{{ auth.currentUser?.[32musername[37m }}</span>
+         ╵                                                  [32m~~~~~~~~[0m
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/shared/navbar/navbar.ts:5:50:
+[37m      5 │ ...pp-navbar', templateUrl: [32m'./navbar.html'[37m, styleUrls: ['./navbar....
+        ╵                             [32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.500 seconds] - 2026-04-03T04:52:06.352Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:16:55:
+[37m      16 │ ...avatar">{{ auth.currentUser?.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/dashboard/dashboard.html:18:53:
+[37m      18 │           <p class="admin-name">{{ auth.currentUser?.[32musername[37m }}</p>
+         ╵                                                      [32m~~~~~~~~[0m
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/admin/dashboard/dashboard.ts:8:53:
+[37m      8 │ ...shboard', templateUrl: [32m'./dashboard.html'[37m, styleUrls: ['./dashbo...
+        ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:211:
+[37m      11 │ ....72rem;font-weight:700">{{ u.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:12:25:
+[37m      12 │             <strong>{{ u.[32musername[37m }}</strong>
+         ╵                          [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.515 seconds] - 2026-04-03T04:52:16.374Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:11:211:
+[37m      11 │ ....72rem;font-weight:700">{{ u.[32musername[37m?.[0]?.toUpperCase() }}</div>
+         ╵                                 [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'username' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:12:25:
+[37m      12 │             <strong>{{ u.[32musername[37m }}</strong>
+         ╵                          [32m~~~~~~~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.279 seconds] - 2026-04-03T04:52:24.355Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bookings/my-bookings.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.406 seconds] - 2026-04-03T04:52:31.452Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-bills/my-bills.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.282 seconds] - 2026-04-03T04:52:36.984Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:52:32:
+[37m      52 │     if (!this.auth.currentUser?.[32mid[37m) { this.toast.show('Please logi...
+         ╵                                 [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:54:58:
+[37m      54 │ ... userId: this.auth.currentUser.[32mid[37m, roomId: this.form.roomId, ch...
+         ╵                                   [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.434 seconds] - 2026-04-03T04:52:44.850Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/book-room/book-room.ts:58:150:
+[37m      58 │ ..., amount: this.totalPrice, userId: this.auth.currentUser!.[32mid[37m } });
+         ╵                                                              [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.365 seconds] - 2026-04-03T04:52:59.955Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/payment/payment.ts:27:58:
+[37m      27 │       userId: +(p.get('userId') ?? this.auth.currentUser?.[32mid[37m ?? 0),
+         ╵                                                           [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.208 seconds] - 2026-04-03T04:53:05.652Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:16:39:
+[37m      16 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.404 seconds] - 2026-04-03T04:53:11.553Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/service-requests/service-requests.ts:27:61:
+[37m      27 │ ...userId: this.auth.currentUser!.[32mid[37m!, requestType: 'Housekeeping'...
+         ╵                                   [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.415 seconds] - 2026-04-03T04:53:31.015Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/user/my-stays/my-stays.ts:11:39:
+[37m      11 │     const uid = this.auth.currentUser?.[32mid[37m;
+         ╵                                        [32m~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.169 seconds] - 2026-04-03T04:53:36.748Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'id' does not exist on type 'User'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/admin/manage-users/manage-users.html:9:19:
+[37m      9 │           <td>{{ u.[32mid[37m }}</td>
+        ╵                    [32m~~[0m
+
+  Error occurs in the template of component ManageUsersComponent.
+
+    src/app/admin/manage-users/manage-users.ts:5:56:
+[37m      5 │ ...ge-users', templateUrl: [32m'./manage-users.html'[37m, standalone: false })
+        ╵                            [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mchunk-HE4LR55Q.js[39m  [2m | [22m[2m-[22m            [2m | [22m [36m47.37 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m [36m10.05 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m  [36m7.77 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m [1m65.20 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mchunk-3LIPOGNI.js[39m  [2m | [22m[2madmin-module[22m [2m | [22m[36m149.54 kB[39m[2m | [22m
+[32mchunk-A6JVMYVC.js[39m  [2m | [22m[2muser-module[22m  [2m | [22m[36m113.45 kB[39m[2m | [22m
+[32mchunk-6YK5NSDA.js[39m  [2m | [22m[2mhome-module[22m  [2m | [22m [36m62.88 kB[39m[2m | [22m
+[32mchunk-YQ2E27FF.js[39m  [2m | [22m[2mauth-module[22m  [2m | [22m [36m33.45 kB[39m[2m | [22m
+[32mchunk-CUHGLXWI.js[39m  [2m | [22m[2m-[22m            [2m | [22m  [36m5.38 kB[39m[2m | [22m
+[32mchunk-XZVQJYBV.js[39m  [2m | [22m[2m-[22m            [2m | [22m  [36m1.78 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.439 seconds] - 2026-04-03T04:54:00.611Z
+
+Page reload sent to client(s).
+
+c:\Project - Travel Ease\travelease-frontend>

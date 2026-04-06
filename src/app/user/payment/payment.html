@@ -1,0 +1,188 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Payment</h1>
+    <p>Complete your booking payment securely</p>
+  </div>
+
+  <!-- ── CONFIRMATION PAGE ── -->
+  <div class="confirmation-page animate-fadeInUp" *ngIf="paid">
+    <div class="confirm-hero">
+      <div class="confirm-check">
+        <app-icon name="check" [size]="32"></app-icon>
+      </div>
+      <h2>Booking Confirmed!</h2>
+      <p>Your payment was successful. Have a wonderful stay!</p>
+    </div>
+
+    <div class="confirm-layout">
+      <!-- Bill Receipt -->
+      <div class="receipt-card card">
+        <div class="receipt-header">
+          <div class="receipt-logo">
+            <app-icon name="plane" [size]="18"></app-icon>
+            <span>TravelEase</span>
+          </div>
+          <div class="receipt-status">
+            <span class="badge badge-success">PAID</span>
+          </div>
+        </div>
+
+        <div class="receipt-img">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80&auto=format&fit=crop" alt="Hotel" />
+        </div>
+
+        <div class="receipt-body">
+          <div class="receipt-row"><span>Confirmation ID</span><strong class="conf-id">{{ confirmationId }}</strong></div>
+          <div class="receipt-row"><span>Bill ID</span><strong>#{{ confirmedBill?.billId }}</strong></div>
+          <div class="receipt-row"><span>Reservation ID</span><strong>#{{ confirmedBill?.reservationId }}</strong></div>
+          <div class="receipt-row"><span>Guest</span><strong>{{ auth.currentUser?.name || auth.currentUser?.email }}</strong></div>
+          <div class="receipt-row"><span>Payment Date</span><strong>{{ confirmedBill?.billDate }}</strong></div>
+          <div class="receipt-row"><span>Payment Method</span><strong>{{ paymentMethod === 'card' ? 'Credit/Debit Card' : paymentMethod === 'upi' ? 'UPI' : 'Cash' }}</strong></div>
+          <div class="divider"></div>
+          <div class="receipt-row total">
+            <span>Total Paid</span>
+            <strong class="total-amount">{{ formatINR(confirmedBill?.amount ?? 0) }}</strong>
+          </div>
+        </div>
+
+        <div class="receipt-footer">
+          <app-icon name="shield" [size]="14"></app-icon>
+          Secured & Verified by TravelEase
+        </div>
+      </div>
+
+      <!-- Actions + Rating -->
+      <div class="confirm-right">
+        <div class="card confirm-actions">
+          <h3>What's Next?</h3>
+          <a routerLink="/user/my-bookings" class="action-link">
+            <div class="action-icon" style="background:rgba(99,102,241,0.12);color:var(--primary)">
+              <app-icon name="calendar" [size]="18"></app-icon>
+            </div>
+            <div><p>View My Bookings</p><span>See all your reservations</span></div>
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </a>
+          <a routerLink="/user/my-bills" class="action-link">
+            <div class="action-icon" style="background:rgba(16,185,129,0.12);color:var(--success)">
+              <app-icon name="creditCard" [size]="18"></app-icon>
+            </div>
+            <div><p>View Bills</p><span>Download your receipt</span></div>
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </a>
+          <a routerLink="/user/service-requests" class="action-link">
+            <div class="action-icon" style="background:rgba(245,158,11,0.12);color:var(--accent)">
+              <app-icon name="bell" [size]="18"></app-icon>
+            </div>
+            <div><p>Request Services</p><span>Housekeeping, food & more</span></div>
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </a>
+        </div>
+
+        <!-- Rating Card -->
+        <div class="card rating-card" *ngIf="roomId && !ratingSubmitted">
+          <h3>Rate Your Room</h3>
+          <p>How would you rate this room?</p>
+          <div class="star-picker">
+            <button *ngFor="let s of [1,2,3,4,5]" class="star-btn" [class.active]="s <= ratingStars" (click)="setRating(s)">★</button>
+          </div>
+          <div class="form-group" style="margin-top:12px">
+            <label>Comment (optional)</label>
+            <textarea class="form-control" [(ngModel)]="ratingComment" rows="3" placeholder="Share your experience…" style="resize:vertical"></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" (click)="submitRating()" [disabled]="!ratingStars">
+            <app-icon name="star" [size]="16"></app-icon> Submit Rating
+          </button>
+        </div>
+
+        <div class="card rating-card submitted" *ngIf="ratingSubmitted">
+          <app-icon name="check" [size]="28"></app-icon>
+          <h3>Thank You!</h3>
+          <p>Your rating has been submitted.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAYMENT FORM ── -->
+  <div class="payment-layout" *ngIf="!paid">
+    <div class="payment-form card">
+      <h2 class="section-title"><app-icon name="creditCard" [size]="18"></app-icon> Payment Method</h2>
+
+      <div class="method-tabs">
+        <button class="method-tab" [class.active]="paymentMethod==='card'" (click)="paymentMethod='card'">
+          <app-icon name="creditCard" [size]="16"></app-icon> Card
+        </button>
+        <button class="method-tab" [class.active]="paymentMethod==='upi'" (click)="paymentMethod='upi'">
+          <app-icon name="phone" [size]="16"></app-icon> UPI
+        </button>
+        <button class="method-tab" [class.active]="paymentMethod==='cash'" (click)="paymentMethod='cash'">
+          <app-icon name="shield" [size]="16"></app-icon> Cash
+        </button>
+      </div>
+
+      <!-- Card -->
+      <div *ngIf="paymentMethod==='card'" class="payment-method-body">
+        <div class="card-visual">
+          <div class="card-chip"><app-icon name="creditCard" [size]="20"></app-icon></div>
+          <div class="card-number">{{ cardForm.number || '•••• •••• •••• ••••' }}</div>
+          <div class="card-bottom">
+            <span>{{ cardForm.name || 'CARD HOLDER' }}</span>
+            <span>{{ cardForm.expiry || 'MM/YY' }}</span>
+          </div>
+        </div>
+        <div class="form-group"><label>Card Number</label>
+          <input class="form-control" [(ngModel)]="cardForm.number" placeholder="1234 5678 9012 3456" maxlength="19" /></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Expiry</label>
+            <input class="form-control" [(ngModel)]="cardForm.expiry" placeholder="MM/YY" maxlength="5" /></div>
+          <div class="form-group"><label>CVV</label>
+            <input class="form-control" [(ngModel)]="cardForm.cvv" type="password" placeholder="•••" maxlength="3" /></div>
+        </div>
+        <div class="form-group"><label>Cardholder Name</label>
+          <input class="form-control" [(ngModel)]="cardForm.name" placeholder="Full Name" /></div>
+      </div>
+
+      <!-- UPI -->
+      <div *ngIf="paymentMethod==='upi'" class="payment-method-body upi-body">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/UPI-Logo-vector.svg/1200px-UPI-Logo-vector.svg.png" alt="UPI" class="upi-logo" />
+        <div class="form-group" style="max-width:320px;margin:0 auto">
+          <label>UPI ID</label>
+          <input class="form-control" [(ngModel)]="upiId" placeholder="yourname@paytm / @gpay" />
+        </div>
+      </div>
+
+      <!-- Cash -->
+      <div *ngIf="paymentMethod==='cash'" class="payment-method-body cash-body">
+        <img src="https://images.unsplash.com/photo-1554672408-730436b60dde?w=300&q=80&auto=format&fit=crop" alt="Cash" class="cash-img" />
+        <p>Pay at the hotel reception on arrival. Your booking is reserved.</p>
+      </div>
+
+      <button class="btn btn-accent btn-lg pay-btn" (click)="pay()" [disabled]="processing">
+        <span *ngIf="processing" class="spinner-sm"></span>
+        <app-icon *ngIf="!processing" name="shield" [size]="18"></app-icon>
+        {{ processing ? 'Processing Payment…' : 'Pay ' + formatINR(amount) }}
+      </button>
+    </div>
+
+    <div class="order-summary card">
+      <h2 class="section-title"><app-icon name="eye" [size]="18"></app-icon> Order Summary</h2>
+      <div class="summary-img">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=80&auto=format&fit=crop" alt="Room" />
+      </div>
+      <div class="summary-body">
+        <div class="summary-row"><span>Reservation ID</span><strong>#{{ reservationId }}</strong></div>
+        <div class="summary-row"><span>Date</span><strong>{{ bill.billDate }}</strong></div>
+        <div class="summary-row"><span>Guest</span><strong>{{ auth.currentUser?.name || auth.currentUser?.email }}</strong></div>
+        <div class="divider"></div>
+        <div class="summary-row total">
+          <span>Total Amount</span>
+          <strong class="total-inr">{{ formatINR(amount) }}</strong>
+        </div>
+        <div class="secure-note">
+          <app-icon name="shield" [size]="14"></app-icon>
+          256-bit SSL Secured Payment
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

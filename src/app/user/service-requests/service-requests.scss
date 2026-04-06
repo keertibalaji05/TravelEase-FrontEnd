@@ -1,0 +1,14 @@
+.req-card { padding: 18px; }
+.req-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.req-icon-wrap {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(245,158,11,0.12); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.req-info { flex: 1;
+  h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+  p  { font-size: 0.78rem; color: var(--text2); }
+}
+.req-desc { color: var(--text2); font-size: 0.85rem; line-height: 1.5; }
+.spinner-sm { width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

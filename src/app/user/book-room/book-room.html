@@ -1,0 +1,68 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Book a Room</h1>
+    <p>Select your room and travel dates</p>
+  </div>
+
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="booking-layout" *ngIf="!loading">
+    <div class="booking-form card">
+      <h2 class="section-title"><app-icon name="calendar" [size]="18"></app-icon> Booking Details</h2>
+      <form (ngSubmit)="submit()" #f="ngForm">
+        <div class="form-group">
+          <label>Select Room</label>
+          <select class="form-control" [(ngModel)]="form.roomId" name="roomId" (change)="onRoomChange()" required>
+            <option [ngValue]="0" disabled>Choose a room…</option>
+            <option *ngFor="let r of rooms" [ngValue]="r.roomId">
+              Room {{ r.roomNumber }} — {{ r.roomType?.typeName }} — {{ formatINR(r.price) }}/night ({{ r.property?.name }})
+            </option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Check-In Date</label>
+            <input class="form-control date-input" type="date" [(ngModel)]="form.checkInDate" name="checkInDate" [min]="minDate" (change)="calcTotal()" required />
+          </div>
+          <div class="form-group">
+            <label>Check-Out Date</label>
+            <input class="form-control date-input" type="date" [(ngModel)]="form.checkOutDate" name="checkOutDate" [min]="form.checkInDate || minDate" (change)="calcTotal()" required />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px"
+          type="submit" [disabled]="saving || !f.valid || !form.roomId || totalNights <= 0">
+          <span *ngIf="saving" class="spinner-sm"></span>
+          <app-icon *ngIf="!saving" name="calendar" [size]="16"></app-icon>
+          {{ saving ? 'Processing…' : 'Proceed to Payment' }}
+        </button>
+      </form>
+    </div>
+
+    <div class="booking-summary card" *ngIf="selectedRoom">
+      <div class="summary-room-img">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80&auto=format&fit=crop" alt="Room" />
+      </div>
+      <div style="padding:20px">
+        <h2 class="section-title"><app-icon name="bed" [size]="18"></app-icon> Booking Summary</h2>
+        <div class="summary-room-info">
+          <h3>Room {{ selectedRoom.roomNumber }}</h3>
+          <p><app-icon name="tag" [size]="13"></app-icon> {{ selectedRoom.roomType?.typeName ?? 'Standard' }}</p>
+          <p><app-icon name="hotel" [size]="13"></app-icon> {{ selectedRoom.property?.name }}</p>
+          <p><app-icon name="users" [size]="13"></app-icon> Capacity: {{ selectedRoom.capacity }}</p>
+        </div>
+        <div class="divider"></div>
+        <div class="summary-row"><span>Price per night</span><strong>{{ formatINR(selectedRoom.price) }}</strong></div>
+        <div class="summary-row"><span>Nights</span><strong>{{ totalNights }}</strong></div>
+        <div class="summary-row"><span>Check-In</span><strong>{{ form.checkInDate || '—' }}</strong></div>
+        <div class="summary-row"><span>Check-Out</span><strong>{{ form.checkOutDate || '—' }}</strong></div>
+        <div class="divider"></div>
+        <div class="summary-row total"><span>Total Amount</span><strong class="price-total">{{ formatINR(totalPrice) }}</strong></div>
+      </div>
+    </div>
+
+    <div class="no-room-selected card" *ngIf="!selectedRoom">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80&auto=format&fit=crop" alt="Hotel" />
+      <p>Select a room to see the booking summary</p>
+    </div>
+  </div>
+</div>

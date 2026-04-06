@@ -1,0 +1,149 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content animate-fadeInUp">
+    <div class="hero-badge">
+      <app-icon name="star" [size]="14"></app-icon> Premium Travel Experience
+    </div>
+    <h1>Discover Your <span class="gradient-text">Perfect Stay</span></h1>
+    <p>Explore world-class hotels, book your ideal room, and enjoy seamless hospitality — all in one place.</p>
+    <div class="hero-actions">
+      <a routerLink="/hotels" class="btn btn-primary btn-lg">
+        <app-icon name="hotel" [size]="18"></app-icon> Explore Hotels
+      </a>
+      <a routerLink="/rooms" class="btn btn-outline btn-lg">
+        <app-icon name="bed" [size]="18"></app-icon> Browse Rooms
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat" *ngFor="let s of stats">
+        <strong>{{ s.value }}</strong><span>{{ s.label }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=85&auto=format&fit=crop" alt="Luxury Hotel" />
+      <div class="hero-img-card card1">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=120&q=80&auto=format&fit=crop" alt="Room" />
+        <div>
+          <p>Deluxe Suite</p>
+          <span>Available Now</span>
+        </div>
+      </div>
+      <div class="hero-img-card card2">
+        <app-icon name="star" [size]="16"></app-icon>
+        <div>
+          <p>4.9 Rating</p>
+          <span>2,400+ Reviews</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="page-wrap">
+    <div class="section-header">
+      <h2>Everything You Need</h2>
+      <p>A complete hotel management experience from booking to checkout</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card" *ngFor="let f of features">
+        <div class="feature-icon-wrap">
+          <app-icon [name]="f.icon" [size]="24"></app-icon>
+        </div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section class="section section-alt" *ngIf="properties.length">
+  <div class="page-wrap">
+    <div class="section-header">
+      <h2>Featured Hotels</h2>
+      <p>Explore our top-rated properties</p>
+    </div>
+    <div class="grid-3">
+      <div class="hotel-card card card-hover" *ngFor="let p of properties; let i = index">
+        <div class="hotel-img">
+          <img [src]="hotelImages[i % hotelImages.length]" [alt]="p.name" loading="lazy" />
+          <div class="hotel-img-overlay">
+            <span class="badge badge-success">Available</span>
+          </div>
+        </div>
+        <div class="hotel-body">
+          <h3>{{ p.name }}</h3>
+          <p class="location"><app-icon name="location" [size]="13"></app-icon> {{ p.location }}</p>
+          <div class="hotel-footer">
+            <div class="hotel-rating">
+              <app-icon name="star" [size]="13"></app-icon>
+              <span>4.{{ 5 + (i % 5) }}</span>
+            </div>
+            <a routerLink="/rooms" class="btn btn-primary btn-sm">View Rooms</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="view-all"><a routerLink="/hotels" class="btn btn-outline">View All Hotels <app-icon name="arrowRight" [size]="16"></app-icon></a></div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="section" *ngIf="rooms.length">
+  <div class="page-wrap">
+    <div class="section-header">
+      <h2>Available Rooms</h2>
+      <p>Find the perfect room for your stay</p>
+    </div>
+    <div class="grid-3">
+      <div class="room-card card card-hover" *ngFor="let r of rooms; let i = index">
+        <div class="room-img">
+          <img [src]="roomImages[i % roomImages.length]" [alt]="'Room ' + r.roomNumber" loading="lazy" />
+          <div class="room-img-overlay">
+            <span class="badge" [ngClass]="r.available ? 'badge-success' : 'badge-danger'">
+              {{ r.available ? 'Available' : 'Occupied' }}
+            </span>
+          </div>
+        </div>
+        <div class="room-body">
+          <div class="room-top">
+            <span class="badge badge-info">{{ getRoomTypeName(r) }}</span>
+          </div>
+          <h3>Room {{ r.roomNumber }}</h3>
+          <p class="room-meta">
+            <app-icon name="users" [size]="13"></app-icon> {{ r.capacity }} guests &nbsp;|&nbsp;
+            <app-icon name="hotel" [size]="13"></app-icon> {{ r.property?.name }}
+          </p>
+          <div class="room-footer">
+            <span class="price">${{ r.price }}<small>/night</small></span>
+            <a routerLink="/user/book-room" [queryParams]="{roomId: r.roomId}" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="view-all"><a routerLink="/rooms" class="btn btn-outline">View All Rooms <app-icon name="arrowRight" [size]="16"></app-icon></a></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="page-wrap">
+    <div class="cta-card">
+      <div class="cta-content">
+        <h2>Ready to Experience Luxury?</h2>
+        <p>Join thousands of happy guests. Sign up today and get exclusive deals.</p>
+        <div class="cta-actions">
+          <a routerLink="/auth/signup" class="btn btn-accent btn-lg">Get Started Free</a>
+          <a routerLink="/hotels" class="btn btn-outline btn-lg">Browse Hotels</a>
+        </div>
+      </div>
+      <div class="cta-img">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=80&auto=format&fit=crop" alt="Hotel Pool" />
+      </div>
+    </div>
+  </div>
+</section>

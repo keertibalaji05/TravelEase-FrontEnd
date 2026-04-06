@@ -1,0 +1,129 @@
+<div class="admin-page-header">
+  <div><h1>Rooms</h1><p>Manage hotel rooms</p></div>
+  <button class="btn btn-primary" (click)="openModal()">
+    <app-icon name="plus" [size]="16"></app-icon> Add Room
+  </button>
+</div>
+
+<div class="page-wrap" style="padding-top:1.5rem">
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="rooms-grid" *ngIf="!loading">
+    <div class="room-card card card-hover" *ngFor="let r of rooms; let i = index" (click)="viewRoom(r)">
+      <div class="room-img">
+        <img [src]="getImage(i)" [alt]="'Room ' + r.roomNumber" loading="lazy" />
+        <div class="room-status-badge">
+          <span class="badge" [ngClass]="r.available ? 'badge-success' : 'badge-danger'">
+            {{ r.available ? 'Available' : 'Occupied' }}
+          </span>
+        </div>
+        <div class="room-type-chip">{{ r.roomType?.typeName || 'Standard' }}</div>
+      </div>
+      <div class="room-body">
+        <div class="room-top-row">
+          <h3>Room {{ r.roomNumber }}</h3>
+          <span class="room-price">₹{{ r.price }}<small>/night</small></span>
+        </div>
+        <div class="room-meta">
+          <span><app-icon name="hotel" [size]="13"></app-icon> {{ r.property?.name || 'N/A' }}</span>
+          <span><app-icon name="users" [size]="13"></app-icon> {{ r.capacity }} guests</span>
+        </div>
+        <div class="room-rating" *ngIf="getAvgRating(r.roomId!) > 0">
+          <div class="stars-row">
+            <span *ngFor="let s of [1,2,3,4,5]" class="star" [class.filled]="s <= getAvgRating(r.roomId!)">★</span>
+          </div>
+          <span class="rating-count">({{ getRatingCount(r.roomId!) }})</span>
+        </div>
+        <div class="room-actions" (click)="$event.stopPropagation()">
+          <select class="form-control" style="font-size:0.78rem;padding:4px 8px;height:32px;flex:1"
+            [ngModel]="r.available" (ngModelChange)="toggleStatus(r)">
+            <option [ngValue]="true">Available</option>
+            <option [ngValue]="false">Occupied</option>
+          </select>
+          <button class="btn btn-danger btn-sm" (click)="deleteRoom(r)" [disabled]="deleting === r.roomId">
+            <app-icon name="close" [size]="13"></app-icon>
+            {{ deleting === r.roomId ? 'Deleting…' : 'Delete' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!rooms.length">
+      <app-icon name="bed" [size]="48"></app-icon>
+      <p>No rooms found. Add your first room.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Add Room Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="$event.target === $event.currentTarget && (showModal=false)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add New Room</h2>
+      <button class="modal-close" (click)="showModal=false"><app-icon name="close" [size]="16"></app-icon></button>
+    </div>
+    <form (ngSubmit)="save()" #f="ngForm">
+      <div class="grid-2">
+        <div class="form-group"><label>Room Number</label>
+          <input class="form-control" [(ngModel)]="form.roomNumber" name="roomNumber" placeholder="e.g. 101" required /></div>
+        <div class="form-group"><label>Capacity</label>
+          <input class="form-control" type="number" [(ngModel)]="form.capacity" name="capacity" min="1" required /></div>
+        <div class="form-group"><label>Price / Night (₹)</label>
+          <input class="form-control" type="number" [(ngModel)]="form.price" name="price" min="0" required /></div>
+        <div class="form-group"><label>Status</label>
+          <select class="form-control" [(ngModel)]="form.available" name="available">
+            <option [ngValue]="true">Available</option><option [ngValue]="false">Occupied</option>
+          </select></div>
+      </div>
+      <div class="form-group"><label>Property</label>
+        <select class="form-control" [(ngModel)]="form.propertyId" name="propertyId" required>
+          <option [ngValue]="null" disabled>Select property</option>
+          <option *ngFor="let p of properties" [ngValue]="p.propertyId">{{ p.name }}</option>
+        </select></div>
+      <div class="form-group"><label>Room Type</label>
+        <select class="form-control" [(ngModel)]="form.typeId" name="typeId" required>
+          <option [ngValue]="null" disabled>Select room type</option>
+          <option *ngFor="let rt of roomTypes" [ngValue]="rt.typeId">{{ rt.typeName }}</option>
+        </select></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+        <button type="button" class="btn btn-outline" (click)="showModal=false">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="save()" [disabled]="saving || !form.roomNumber || !form.capacity || !form.price || !form.propertyId || !form.typeId">
+          {{ saving ? 'Saving…' : 'Add Room' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Room Detail Modal -->
+<div class="modal-overlay" *ngIf="selectedRoom" (click)="$event.target === $event.currentTarget && (selectedRoom=null)">
+  <div class="modal room-detail-modal">
+    <div class="modal-header">
+      <h2>Room {{ selectedRoom.roomNumber }} — Details</h2>
+      <button class="modal-close" (click)="selectedRoom=null"><app-icon name="close" [size]="16"></app-icon></button>
+    </div>
+    <div class="room-detail-img">
+      <img [src]="getImage(rooms.indexOf(selectedRoom))" [alt]="'Room ' + selectedRoom.roomNumber" />
+    </div>
+    <div class="room-detail-body">
+      <div class="detail-grid">
+        <div class="detail-item"><span>Room Number</span><strong>{{ selectedRoom.roomNumber }}</strong></div>
+        <div class="detail-item"><span>Type</span><strong>{{ selectedRoom.roomType?.typeName || 'Standard' }}</strong></div>
+        <div class="detail-item"><span>Property</span><strong>{{ selectedRoom.property?.name || 'N/A' }}</strong></div>
+        <div class="detail-item"><span>Capacity</span><strong>{{ selectedRoom.capacity }} guests</strong></div>
+        <div class="detail-item"><span>Price/Night</span><strong>₹{{ selectedRoom.price }}</strong></div>
+        <div class="detail-item"><span>Status</span>
+          <span class="badge" [ngClass]="selectedRoom.available ? 'badge-success' : 'badge-danger'">
+            {{ selectedRoom.available ? 'Available' : 'Occupied' }}
+          </span>
+        </div>
+        <div class="detail-item"><span>Rating</span>
+          <strong *ngIf="getAvgRating(selectedRoom.roomId!) > 0">
+            ★ {{ getAvgRating(selectedRoom.roomId!).toFixed(1) }} ({{ getRatingCount(selectedRoom.roomId!) }} reviews)
+          </strong>
+          <strong *ngIf="getAvgRating(selectedRoom.roomId!) === 0">No ratings yet</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

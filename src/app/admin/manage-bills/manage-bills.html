@@ -1,0 +1,81 @@
+<div class="admin-page-header">
+  <div><h1>Bills</h1><p>Manage billing and payments</p></div>
+  <button class="btn btn-primary" (click)="form={reservationId:0,userId:0,amount:0,status:'PENDING'};showModal=true">
+    <app-icon name="plus" [size]="16"></app-icon> Generate Bill
+  </button>
+</div>
+
+<div class="page-wrap" style="padding-top:1.5rem">
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="table-wrap" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Bill #</th><th>Reservation</th><th>User</th>
+          <th>Amount</th><th>Date</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of bills">
+          <td><strong>#{{ b.billId }}</strong></td>
+          <td>#{{ b.reservationId }}</td>
+          <td>#{{ b.userId }}</td>
+          <td><strong>{{ formatINR(b.amount) }}</strong></td>
+          <td>{{ b.billDate }}</td>
+          <td>
+            <span class="badge"
+              [ngClass]="b.status==='PAID'?'badge-success':b.status==='PENDING'?'badge-warning':'badge-danger'">
+              {{ b.status }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-success btn-sm"
+              *ngIf="b.status !== 'PAID'"
+              [disabled]="updatingId === b.billId"
+              (click)="updateStatus(b.billId!, 'PAID')">
+              <app-icon name="check" [size]="13"></app-icon>
+              {{ updatingId === b.billId ? 'Updating…' : 'Mark Paid' }}
+            </button>
+            <span *ngIf="b.status === 'PAID'" style="color:var(--success);font-size:0.82rem;font-weight:600">
+              <app-icon name="check" [size]="14"></app-icon> Paid
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="!bills.length">
+          <td colspan="7" style="text-align:center;color:var(--text2);padding:40px">No bills found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Generate Bill Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="$event.target === $event.currentTarget && (showModal=false)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Generate Bill</h2>
+      <button class="modal-close" (click)="showModal=false"><app-icon name="close" [size]="16"></app-icon></button>
+    </div>
+    <form (ngSubmit)="save()" #f="ngForm">
+      <div class="grid-2">
+        <div class="form-group"><label>Reservation ID</label>
+          <input class="form-control" type="number" [(ngModel)]="form.reservationId" name="reservationId" min="1" required /></div>
+        <div class="form-group"><label>User ID</label>
+          <input class="form-control" type="number" [(ngModel)]="form.userId" name="userId" min="1" required /></div>
+        <div class="form-group"><label>Amount (₹)</label>
+          <input class="form-control" type="number" [(ngModel)]="form.amount" name="amount" min="0" required /></div>
+        <div class="form-group"><label>Status</label>
+          <select class="form-control" [(ngModel)]="form.status" name="status">
+            <option>PENDING</option><option>PAID</option><option>CANCELLED</option>
+          </select></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+        <button type="button" class="btn btn-outline" (click)="showModal=false">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="save()" [disabled]="saving || !form.reservationId || !form.userId || !form.amount">
+          {{ saving ? 'Generating…' : 'Generate Bill' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

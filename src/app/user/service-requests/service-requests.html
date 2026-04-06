@@ -1,0 +1,65 @@
+<div class="page-wrap">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <h1>Service Requests</h1>
+      <p>Request hotel services during your stay</p>
+    </div>
+    <button class="btn btn-primary" (click)="openModal()">
+      <app-icon name="plus" [size]="16"></app-icon> New Request
+    </button>
+  </div>
+
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="grid-2" *ngIf="!loading && requests.length">
+    <div class="req-card card card-hover" *ngFor="let r of requests">
+      <div class="req-header">
+        <div class="req-icon-wrap">
+          <app-icon name="bell" [size]="18"></app-icon>
+        </div>
+        <div class="req-info">
+          <h3>{{ r.requestType }}</h3>
+          <p>Request #{{ r.requestId }}</p>
+        </div>
+        <span class="badge" [ngClass]="r.status==='COMPLETED'?'badge-success':r.status==='IN_PROGRESS'?'badge-warning':'badge-default'">
+          {{ r.status }}
+        </span>
+      </div>
+      <p class="req-desc">{{ r.description }}</p>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && !requests.length">
+    <app-icon name="bell" [size]="48"></app-icon>
+    <p>No service requests yet. Need something? Request it!</p>
+  </div>
+</div>
+
+<!-- New Request Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="$event.target === $event.currentTarget && (showModal=false)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>New Service Request</h2>
+      <button class="modal-close" (click)="showModal=false"><app-icon name="close" [size]="16"></app-icon></button>
+    </div>
+    <div class="form-group">
+      <label>Service Type</label>
+      <select class="form-control" [(ngModel)]="form.requestType">
+        <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea class="form-control" [(ngModel)]="form.description" rows="4"
+        placeholder="Describe your request in detail…" style="resize:vertical"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+      <button type="button" class="btn btn-outline" (click)="showModal=false">Cancel</button>
+      <button type="button" class="btn btn-primary" (click)="submit()" [disabled]="saving || !form.description.trim()">
+        <span *ngIf="saving" class="spinner-sm"></span>
+        <app-icon *ngIf="!saving" name="bell" [size]="15"></app-icon>
+        {{ saving ? 'Submitting…' : 'Submit Request' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="admin-page-header">
+  <div><h1>Reservations</h1><p>All guest reservations</p></div>
+</div>
+<div class="page-wrap" style="padding-top:1.5rem">
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="table-wrap" *ngIf="!loading">
+    <table>
+      <thead><tr><th>#</th><th>User ID</th><th>Room ID</th><th>Check-In</th><th>Check-Out</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let r of reservations">
+          <td>{{ r.reservationId }}</td><td>{{ r.userId }}</td><td>{{ r.roomId }}</td>
+          <td>{{ r.checkInDate }}</td><td>{{ r.checkOutDate }}</td>
+        </tr>
+        <tr *ngIf="!reservations.length"><td colspan="5" style="text-align:center;color:var(--text2);padding:40px">No reservations found</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

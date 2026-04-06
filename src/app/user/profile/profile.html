@@ -1,0 +1,178 @@
+<div class="page-wrap profile-page animate-fadeInUp">
+
+  <!-- Header Banner -->
+  <div class="profile-banner">
+    <div class="banner-bg"></div>
+    <div class="profile-header">
+      <div class="avatar-wrap">
+        <div class="avatar-circle">{{ initials }}</div>
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="profile-info">
+        <h1>{{ auth.currentUser?.name || 'User' }}</h1>
+        <p class="profile-email">
+          <app-icon name="mail" [size]="14"></app-icon>
+          {{ auth.currentUser?.email }}
+        </p>
+        <span class="role-pill" [class.admin]="auth.isAdmin">
+          <app-icon name="shield" [size]="12"></app-icon>
+          {{ auth.isAdmin ? 'Administrator' : 'Guest Member' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-body">
+    <!-- Stats -->
+    <div class="grid-3" style="margin-bottom:2rem">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(99,102,241,0.12);color:var(--primary)">
+          <app-icon name="calendar" [size]="22"></app-icon>
+        </div>
+        <div><h3>{{ totalBookings }}</h3><p>Total Bookings</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(16,185,129,0.12);color:var(--success)">
+          <app-icon name="creditCard" [size]="22"></app-icon>
+        </div>
+        <div><h3>{{ totalBills }}</h3><p>Bills Generated</p></div>
+      </div>
+
+    </div>
+
+    <div class="profile-grid">
+      <!-- Account Details -->
+      <div class="card">
+        <h2 class="section-title">
+          <app-icon name="user" [size]="18"></app-icon> Account Details
+        </h2>
+        <div class="detail-list">
+          <div class="detail-row">
+            <span class="detail-label"><app-icon name="user" [size]="14"></app-icon> Full Name</span>
+            <span class="detail-value">{{ auth.currentUser?.name || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><app-icon name="mail" [size]="14"></app-icon> Email</span>
+            <span class="detail-value">{{ auth.currentUser?.email || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><app-icon name="shield" [size]="14"></app-icon> Role</span>
+            <span class="detail-value">
+              <span class="badge" [ngClass]="auth.isAdmin ? 'badge-warning' : 'badge-info'">
+                {{ auth.currentUser?.role }}
+              </span>
+            </span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label"><app-icon name="key" [size]="14"></app-icon> User ID</span>
+            <span class="detail-value">#{{ auth.currentUser?.userId }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Appearance -->
+      <div class="card">
+        <h2 class="section-title">
+          <app-icon name="settings" [size]="18"></app-icon> Appearance
+        </h2>
+        <p class="setting-desc">Choose your preferred interface theme</p>
+
+        <div class="theme-toggle-wrap">
+          <div class="theme-option" [class.active]="!theme.isDark" (click)="theme.set('light')">
+            <div class="theme-preview light-preview">
+              <div class="preview-bar"></div>
+              <div class="preview-content">
+                <div class="preview-line"></div>
+                <div class="preview-line short"></div>
+              </div>
+            </div>
+            <div class="theme-label">
+              <app-icon name="sun" [size]="16"></app-icon>
+              <span>Light Mode</span>
+              <div class="theme-check" *ngIf="!theme.isDark">
+                <app-icon name="check" [size]="12"></app-icon>
+              </div>
+            </div>
+          </div>
+
+          <div class="theme-option" [class.active]="theme.isDark" (click)="theme.set('dark')">
+            <div class="theme-preview dark-preview">
+              <div class="preview-bar"></div>
+              <div class="preview-content">
+                <div class="preview-line"></div>
+                <div class="preview-line short"></div>
+              </div>
+            </div>
+            <div class="theme-label">
+              <app-icon name="moon" [size]="16"></app-icon>
+              <span>Dark Mode</span>
+              <div class="theme-check" *ngIf="theme.isDark">
+                <app-icon name="check" [size]="12"></app-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggle switch -->
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <app-icon [name]="theme.isDark ? 'moon' : 'sun'" [size]="18"></app-icon>
+            <div>
+              <p class="toggle-title">{{ theme.isDark ? 'Dark Mode' : 'Light Mode' }}</p>
+              <p class="toggle-sub">{{ theme.isDark ? 'Easy on the eyes at night' : 'Clean and bright interface' }}</p>
+            </div>
+          </div>
+          <button class="theme-switch" [class.on]="theme.isDark" (click)="theme.toggle()" aria-label="Toggle theme">
+            <span class="switch-thumb">
+              <app-icon [name]="theme.isDark ? 'moon' : 'sun'" [size]="12"></app-icon>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="card">
+        <h2 class="section-title">
+          <app-icon name="arrowRight" [size]="18"></app-icon> Quick Navigation
+        </h2>
+        <div class="quick-links">
+          <a routerLink="/user/my-bookings" class="quick-link" *ngIf="!auth.isAdmin">
+            <div class="ql-icon" style="background:rgba(99,102,241,0.12);color:var(--primary)">
+              <app-icon name="calendar" [size]="18"></app-icon>
+            </div>
+            <div><p>My Bookings</p><span>View all reservations</span></div>
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </a>
+          <a routerLink="/user/my-bills" class="quick-link" *ngIf="!auth.isAdmin">
+            <div class="ql-icon" style="background:rgba(16,185,129,0.12);color:var(--success)">
+              <app-icon name="creditCard" [size]="18"></app-icon>
+            </div>
+            <div><p>Billing</p><span>View bills & payments</span></div>
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </a>
+          <a routerLink="/user/service-requests" class="quick-link" *ngIf="!auth.isAdmin">
+            <div class="ql-icon" style="background:rgba(245,158,11,0.12);color:var(--accent)">
+              <app-icon name="bell" [size]="18"></app-icon>
+            </div>
+            <div><p>Services</p><span>Request hotel services</span></div>
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </a>
+          <a routerLink="/admin" class="quick-link" *ngIf="auth.isAdmin">
+            <div class="ql-icon" style="background:rgba(99,102,241,0.12);color:var(--primary)">
+              <app-icon name="chart" [size]="18"></app-icon>
+            </div>
+            <div><p>Admin Dashboard</p><span>Manage everything</span></div>
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </a>
+          <button class="quick-link logout-link" (click)="auth.logout()">
+            <div class="ql-icon" style="background:rgba(239,68,68,0.12);color:var(--danger)">
+              <app-icon name="logout" [size]="18"></app-icon>
+            </div>
+            <div><p>Sign Out</p><span>Log out of your account</span></div>
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

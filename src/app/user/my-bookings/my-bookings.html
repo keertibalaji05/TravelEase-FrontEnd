@@ -1,0 +1,87 @@
+<div class="page-wrap">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <h1>My Bookings</h1>
+      <p>Your complete reservation history</p>
+    </div>
+    <a routerLink="/user/book-room" class="btn btn-primary">
+      <app-icon name="plus" [size]="16"></app-icon> New Booking
+    </a>
+  </div>
+
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="alert alert-error" *ngIf="error && !loading">
+    <app-icon name="shield" [size]="16"></app-icon> {{ error }}
+  </div>
+
+  <div class="bookings-grid" *ngIf="!loading && reservations.length">
+    <div class="booking-card card card-hover" *ngFor="let r of reservations; let i = index">
+      <div class="booking-img">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=80&auto=format&fit=crop" alt="Room" loading="lazy" />
+        <div class="booking-img-overlay">
+          <span class="badge badge-info">Reservation #{{ r.reservationId }}</span>
+        </div>
+      </div>
+      <div class="booking-body">
+        <div class="booking-top">
+          <div>
+            <h3>Room {{ getRoom(r.roomId)?.roomNumber || r.roomId }}</h3>
+            <p class="room-type">
+              <app-icon name="tag" [size]="13"></app-icon>
+              {{ getRoom(r.roomId)?.roomType?.typeName || 'Standard Room' }}
+            </p>
+          </div>
+          <div class="booking-price">
+            <span>{{ getTotal(r) }}</span>
+            <small>{{ getNights(r) }} nights</small>
+          </div>
+        </div>
+
+        <div class="booking-dates">
+          <div class="date-block">
+            <app-icon name="calendar" [size]="14"></app-icon>
+            <div>
+              <span>Check-In</span>
+              <strong>{{ r.checkInDate }}</strong>
+            </div>
+          </div>
+          <div class="date-arrow">
+            <app-icon name="arrowRight" [size]="16"></app-icon>
+          </div>
+          <div class="date-block">
+            <app-icon name="calendar" [size]="14"></app-icon>
+            <div>
+              <span>Check-Out</span>
+              <strong>{{ r.checkOutDate }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-meta" *ngIf="getRoom(r.roomId) as room">
+          <span><app-icon name="hotel" [size]="13"></app-icon> {{ room.property?.name || 'Hotel' }}</span>
+          <span><app-icon name="users" [size]="13"></app-icon> Capacity: {{ room.capacity }}</span>
+          <span class="price-per-night">{{ formatINR(room.price) }}/night</span>
+        </div>
+
+        <div class="booking-actions">
+          <a routerLink="/user/my-bills" class="btn btn-outline btn-sm">
+            <app-icon name="creditCard" [size]="14"></app-icon> View Bill
+          </a>
+          <a routerLink="/user/service-requests" class="btn btn-ghost btn-sm">
+            <app-icon name="bell" [size]="14"></app-icon> Request Service
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && !error && !reservations.length">
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=300&q=80&auto=format&fit=crop"
+         alt="No bookings" style="width:180px;border-radius:12px;opacity:0.6;margin-bottom:16px" />
+    <p>No bookings yet.</p>
+    <a routerLink="/user/book-room" class="btn btn-primary" style="margin-top:16px">
+      <app-icon name="plus" [size]="16"></app-icon> Book Your First Room
+    </a>
+  </div>
+</div>

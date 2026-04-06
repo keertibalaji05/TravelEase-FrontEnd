@@ -1,0 +1,20 @@
+<div class="page-wrap">
+  <div class="page-header"><h1>🔑 My Stays</h1><p>Your stay history</p></div>
+  <div class="loading-center" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="grid-2" *ngIf="!loading && stays.length">
+    <div class="card card-hover" style="padding:20px" *ngFor="let s of stays">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="font-size:1rem;font-weight:700">Stay #{{ s.stayId }}</h3>
+        <span class="badge" [ngClass]="s.status==='ONGOING'?'badge-warning':s.status==='COMPLETED'?'badge-success':'badge-default'">{{ s.status }}</span>
+      </div>
+      <div style="display:flex;gap:16px;color:var(--text2);font-size:0.85rem">
+        <div><span>Check-In</span><br><strong style="color:var(--text)">{{ s.checkInDate }}</strong></div>
+        <div style="color:var(--text3)">→</div>
+        <div><span>Check-Out</span><br><strong style="color:var(--text)">{{ s.checkOutDate }}</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="empty-state" *ngIf="!loading && !stays.length">
+    <div class="icon">🔑</div><p>No stays recorded yet.</p>
+  </div>
+</div>
